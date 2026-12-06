@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "for-fucks-sake's Worker (wrangler.jsonc): secrets (zeecrets bundle for-fucks-sake)",
+  "type": "object",
+  "properties": {},
+  "required": [],
+  "additionalProperties": false
+}

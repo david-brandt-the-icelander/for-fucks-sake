@@ -1,0 +1,8 @@
+{
+  "bundle": "for-fucks-sake",
+  "environments": {
+    "": "production",
+    "release": "production"
+  },
+  "deployTimeOnly": true
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "make deploy: secrets (zeecrets bundle for-fucks-sake-tools)",
+  "type": "object",
+  "properties": {
+    "CLOUDFLARE_API_TOKEN": { "type": "string", "minLength": 20, "description": "Workers Scripts: Edit on the account; Workers Routes and DNS: Edit on the forfuckssake.today zone." }
+  },
+  "required": [],
+  "additionalProperties": false
+}

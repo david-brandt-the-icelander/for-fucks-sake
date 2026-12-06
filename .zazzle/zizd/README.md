@@ -31,6 +31,11 @@ The deploy step:
   artifacts, and with a custom `build` command in `wrangler.jsonc`, which wrangler would run with the token.
 - **Halting.** It checks `ZAZZLE_HALT_FILE` before the deploy and exits **75** when asked to halt.
 - **No migrations.** It applies none, because the game has no database.
+- **Configuration and secrets.** It names `.zazzle/zizd/zeeconfig/` (bucket `for-fucks-sake`: `ACCOUNTS_JWKS`) and
+  `.zazzle/zizd/zeecrets/` (bundle `for-fucks-sake`: no secrets), tenant `t-icelander`; both map the base pipeline and
+  `release` to `production`. The build copies the two schemas into its artifacts, and `zee-deploy.mjs` passes the rendered
+  vars (`$ZAZZLE_INPUT/zeeconfig/vars.json`) as `--var` over the baked ones and the bundle's secrets with the version. For
+  this the pipeline file's deploy step needs `"zeeconfig": ".zazzle/zizd/zeeconfig", "zeecrets": ".zazzle/zizd/zeecrets"`.
 - **Dry runs.** With `DEPLOY_DRY_RUN=1` (by hand only: no pipeline names it), it needs no credentials and runs
   `wrangler deploy --dry-run` on the artifacts.
 
