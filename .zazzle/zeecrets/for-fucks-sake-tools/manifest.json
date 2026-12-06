@@ -1,0 +1,5 @@
+{
+  "bundle": "for-fucks-sake-tools",
+  "environments": { "": "production", "production": "production" },
+  "note": "Not a pipeline's: `make deploy` reads it with the tenant key. The key belongs in the shared layer."
+}

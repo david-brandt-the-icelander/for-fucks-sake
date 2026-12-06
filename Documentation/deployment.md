@@ -36,9 +36,14 @@ Anyone with repo write access (just David for now) may deploy. No change windows
 | `GM_API_KEY`, `GM_BASE_URL` | server-side LLM provider | host env |
 | `CONTENTGEN_API_KEY` | offline content generation | developer's local env only |
 | `MODEL_HOST_URL` | where players download local model weights from | build-time config |
-| `CLOUDFLARE_API_TOKEN` | deploys the web game (`release.yml`, `make deploy`) | GitHub repository secret; developer's env for `make deploy` |
+| `CLOUDFLARE_API_TOKEN` | deploys the web game (zizd's deploy step, `make deploy`) | zeecrets: the pipeline names it as a `zeecrets:` reference; `make deploy` reads it from the bundle `for-fucks-sake-tools` with `ZAZZLE_TENANT_KEY` (or set it by hand) |
+| `ACCOUNTS_JWKS` | the login service's public keys (the Worker) | zeeconfig bucket `for-fucks-sake`; `vars` in `wrangler.jsonc` is the bootstrap |
 
-Never commit values. Missing `DATABASE_URL` = server refuses to start; missing GM key = server runs with the deterministic fallback.
+The rule: every secret lives in **zeecrets** and every configuration value in **zeeconfig**, tenant `t-icelander`
+(icelander.net `docs/zeeconfig.md`). The Worker's are registered in `.zazzle/zizd/zeeconfig/` (bucket `for-fucks-sake`)
+and `.zazzle/zizd/zeecrets/` (bundle `for-fucks-sake`, no secrets today); the deploy step passes them on
+(`.zazzle/zizd/README.md`). The server rows above are for the future server; when it is built, its secrets go into a
+zeecrets bundle and its settings into a zeeconfig bucket the same way. Never commit values. Missing `DATABASE_URL` = server refuses to start; missing GM key = server runs with the deterministic fallback.
 
 ## Rollback
 

@@ -44,9 +44,11 @@ who is not signed in to sign in before the page. Scripts, styles and WASM stay p
 - **Moving to zizd:** the same checks, build and deploy as step containers for zazzle's builders and deployers are in
   `.zazzle/zizd/` (its README.md). There a release is the branch `release`, not a tag, and a rollback redeploys an older
   commit's stored artifacts. The workflows stay until the cutover.
-- **By hand:** `make deploy` with `CLOUDFLARE_API_TOKEN` set (builds the current checkout, `git describe` version).
-- **Secret:** the repository secret `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit on the account; Workers Routes
-  and DNS: Edit on the `forfuckssake.today` zone). Without it the release workflow fails before deploying.
+- **By hand:** `make deploy` with the tenant key in `ZAZZLE_TENANT_KEY` (it reads `CLOUDFLARE_API_TOKEN` from zeecrets,
+  bundle `for-fucks-sake-tools`) or `CLOUDFLARE_API_TOKEN` set (builds the current checkout, `git describe` version).
+- **Secret:** `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit on the account; Workers Routes and DNS: Edit on the
+  `forfuckssake.today` zone), in zeecrets (tenant `t-icelander`); the pipeline names it as a `zeecrets:` reference.
+  The Worker's one setting, `ACCOUNTS_JWKS`, is in zeeconfig bucket `for-fucks-sake` (Documentation/deployment.md).
 - icelander.net also carries a copy at `/games/ffs/` for its signed-in visitors (its `docs/ffs.md`), updated by
   hand from CI's `ffs-web` artifact.
 Saves are keyed by content hash so a content change starts a fresh save rather than corrupting an old one.

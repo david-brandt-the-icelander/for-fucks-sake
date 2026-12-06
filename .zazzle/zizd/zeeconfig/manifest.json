@@ -1,0 +1,12 @@
+{
+  "bucket": "for-fucks-sake",
+  "environments": {
+    "": "production",
+    "release": "production"
+  },
+  "vars": {
+    "flatten": "none",
+    "z3": "skip"
+  },
+  "redeployOnChange": false
+}

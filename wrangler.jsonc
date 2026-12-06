@@ -5,6 +5,8 @@
 // (needs CLOUDFLARE_API_TOKEN). Signing in is icelander.net's login service (docs/accounts.md there): the ACCOUNTS
 // service binding below (the same Cloudflare account), the service's public keys in ACCOUNTS_JWKS, and the app
 // "ffs" registered there with the callback https://forfuckssake.today/auth/callback. No secret is needed here.
+// vars are the bootstrap of zeeconfig bucket for-fucks-sake (tenant t-icelander; .zazzle/zizd/zeeconfig), which the deploy
+// passes over them (Documentation/deployment.md, "Config and secrets").
 {
   "name": "for-fucks-sake",
   "account_id": "ab026008f5aa2bef2dca4cfccd0f70ef",
