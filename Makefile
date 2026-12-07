@@ -34,7 +34,7 @@ build: wasm
 
 # Deploy the web game to https://forfuckssake.today (wrangler.jsonc). Needs CLOUDFLARE_API_TOKEN: set by hand, or read
 # from zeecrets (bundle for-fucks-sake-tools, shared layer) with the tenant key in ZAZZLE_TENANT_KEY and the zeecrets CLI;
-# otherwise wrangler uses `wrangler login`. Normally the zizd pipeline deploys (the release branch); this is the by-hand path.
+# otherwise wrangler uses `wrangler login`. Normally the zizd pipeline deploys (every commit on main); this is the by-hand path.
 deploy: wasm
 	cd web && FFS_VERSION="$$(git describe --tags --always)" npm run build
 	if [ -z "$${CLOUDFLARE_API_TOKEN:-}" ] && [ -n "$${ZAZZLE_TENANT_KEY:-}" ]; then \

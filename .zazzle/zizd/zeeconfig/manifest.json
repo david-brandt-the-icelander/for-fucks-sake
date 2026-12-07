@@ -1,8 +1,7 @@
 {
   "bucket": "for-fucks-sake",
   "environments": {
-    "": "production",
-    "release": "production"
+    "": "production"
   },
   "vars": {
     "flatten": "none",

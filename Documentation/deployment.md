@@ -9,7 +9,7 @@ The single-player web game is live at https://forfuckssake.today (see `mvp/deliv
 | Environment | Where | Deployed by | Data |
 | --- | --- | --- | --- |
 | Local | dev machine (`make dev`) | you | fixtures / seeds |
-| Single-player | <https://forfuckssake.today> (Cloudflare Worker `for-fucks-sake`, `wrangler.jsonc`) | `.github/workflows/release.yml` on a `v*` tag | none (browser storage only) |
+| Single-player | <https://forfuckssake.today> (Cloudflare Worker `for-fucks-sake`, `wrangler.jsonc`) | zizd: every commit on `main` that passes the checks (`.zazzle/zizd/README.md`) | none (browser storage only) |
 | Multiplayer staging | optional, a cheap VPS or just local Docker | manual | synthetic |
 | Multiplayer prod | one container (`ffs-server`) + Postgres on a small VPS (TBD) | manual `docker compose pull && up -d` at first, CI later | real handles/runs |
 
@@ -22,7 +22,7 @@ The single-player web game is live at https://forfuckssake.today (see `mvp/deliv
 ## How a release happens (loose)
 
 1. `make test` green locally, CI green on main.
-2. Tag `vX.Y.Z`. CI builds the static site and publishes it.
+2. Merge to `main`. zizd checks, builds and deploys the static site and the Worker to production.
 3. For the server: build image, deploy, glance at the health check and the logs for a few minutes.
 4. If you changed rules or content intentionally, the replay corpus was regenerated in the same commit (AGENTS.md rule).
 

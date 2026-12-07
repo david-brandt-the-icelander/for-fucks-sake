@@ -42,8 +42,8 @@ who is not signed in to sign in before the page. Scripts, styles and WASM stay p
 - **Redeploy / roll back:** Actions > release > Run workflow. Blank deploys the newest `v*` tag; an older tag
   rolls back to it (that tag's game, today's Worker config). Minutes.
 - **Moving to zizd:** the same checks, build and deploy as step containers for zazzle's builders and deployers are in
-  `.zazzle/zizd/` (its README.md). There a release is the branch `release`, not a tag, and a rollback redeploys an older
-  commit's stored artifacts. The workflows stay until the cutover.
+  `.zazzle/zizd/` (its README.md). There every commit on `main` that passes the checks is deployed to production, and a
+  rollback redeploys an older commit's stored artifacts. The workflows stay until the cutover.
 - **By hand:** `make deploy` with the tenant key in `ZAZZLE_TENANT_KEY` (it reads `CLOUDFLARE_API_TOKEN` from zeecrets,
   bundle `for-fucks-sake-tools`) or `CLOUDFLARE_API_TOKEN` set (builds the current checkout, `git describe` version).
 - **Secret:** `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit on the account; Workers Routes and DNS: Edit on the
