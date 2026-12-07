@@ -24,7 +24,7 @@ Build the static site and deploy it to a preview URL (once a host is chosen). Ni
 
 ## On release
 
-Tag `vX.Y.Z` -> `.github/workflows/release.yml` tests, builds and deploys the web game to https://forfuckssake.today (secret `CLOUDFLARE_API_TOKEN`, from zeecrets; Documentation/deployment.md, "Config and secrets"). Server image build is manual until it's annoying.
+Every commit on `main` is a release: zizd's `default` pipeline tests, builds and deploys the web game to https://forfuckssake.today as production (`.zazzle/zizd/README.md`; `CLOUDFLARE_API_TOKEN` from the zeecrets bundle `zizd-shared-deploy`). Server image build is manual until it's annoying.
 
 ## Branch protection
 
